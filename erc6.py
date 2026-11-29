@@ -1050,30 +1050,12 @@ for i, target in enumerate(targets_tested):
 
 
 # ---------------------------------------------------------------------
-# Keep VAD distance analysis separately
+# VAD distance analysis
 # ---------------------------------------------------------------------
-
-diff = (
-    df_sample["baseline_vad_error"] -
-    df_sample["theory_vad_error"]
-).dropna()   # <-- drop NaN so paired test runs on valid rows only
-
-t_stat, p_val = stats.ttest_1samp(diff, 0)
-
-print("\nVAD Distance Paired t-test")
-print(f"t = {t_stat:.3f}")
-print(f"p = {p_val:.4f}")
-
-# 95% confidence interval
-sem = stats.sem(diff)
-ci = stats.t.interval(
-    confidence=0.95,
-    df=len(diff)-1,
-    loc=diff.mean(),
-    scale=sem
-)
-
-print(f"95% CI = [{ci[0]:.4f}, {ci[1]:.4f}]")
+# Wilcoxon signed-rank
+w = stats.wilcoxon(diff)
+print(f"Wilcoxon W = {w.statistic:.1f}")
+print(f"Wilcoxon p = {w.pvalue:.4f}")
 
 print("\n" + "=" * 70)
 print("BOOTSTRAP CONFIDENCE INTERVALS (Accuracy Difference)")
