@@ -1052,7 +1052,12 @@ for i, target in enumerate(targets_tested):
 # ---------------------------------------------------------------------
 # VAD distance analysis
 # ---------------------------------------------------------------------
-# Wilcoxon signed-rank
+# Wilcoxon Test
+diff = (
+    df_sample["baseline_vad_error"] -
+    df_sample["theory_vad_error"]
+).dropna()
+
 w = stats.wilcoxon(diff)
 print(f"Wilcoxon W = {w.statistic:.1f}")
 print(f"Wilcoxon p = {w.pvalue:.4f}")
