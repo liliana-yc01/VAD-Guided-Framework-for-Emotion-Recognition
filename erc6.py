@@ -1052,6 +1052,7 @@ for i, target in enumerate(targets_tested):
 # ---------------------------------------------------------------------
 # VAD distance analysis
 # ---------------------------------------------------------------------
+# Wilcoxon Test
 diff = (
     df_sample["baseline_vad_error"] -
     df_sample["theory_vad_error"]
